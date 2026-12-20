@@ -30,12 +30,12 @@ TITLES = {
 # Original significance letters, keyed by age. These are supplied annotations.
 SIG = {
     "BROTEC": {1:"a", 2:"b", 4:"b", 6:"c", 12:"bc", 25:"c", 40:"bc", 50:"bc"},
-    "BRORUB": {1:"a", 4:"bc", 6:"ab", 12:"c*", 25:"c", 40:"c", 50:"c"},
+    "BRORUB": {1:"a", 4:"bc", 6:"ab", 25:"c", 40:"c", 50:"c"},
     "POLMON": {1:"a", 2:"ab", 4:"ab", 6:"bc", 12:"c", 25:"c", 40:"c", 50:"c"},
     "SALTRA": {1:"a", 2:"a", 4:"b", 6:"bc", 12:"bc", 25:"c", 40:"c", 50:"c"},
     "SALEXI": {1:"a", 2:"ab", 4:"bc", 6:"bc", 12:"bc", 25:"c"},
     "TAMRAM": {1:"a", 2:"a", 4:"ab", 12:"c", 25:"bc"},
-    "POPFRE": {1:"a", 2:"a", 25:"b*c", 40:"c", 50:"c"},
+    "POPFRE": {1:"a", 2:"a", 25:"b", 40:"b", 50:"b"},
 }
 BELOW = {"BROTEC": {1}, "BRORUB": {6}, "POLMON": {2, 6},
          "SALEXI": {2, 6, 12, 25}, "TAMRAM": {2}, "POPFRE": {2}}
