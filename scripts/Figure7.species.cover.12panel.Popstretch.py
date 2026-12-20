@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 DEFAULT_CSV = Path("/workspaces/glcyn.species.analysis/data/species.cover.site.csv")
-OUTPUT = "Figure7_Species_Ageclass_11Panel.popstretch.png"
+OUTPUT = "Figure7_Species_Ageclass_11Panel.png"
 DPI = 600
 COTTONWOOD_WIDTH = 1.5
 MEAN_COLUMNS = ["TAMRAM", "POPFRE", "SALEXI", "BACSALN", "BACSALF"]
@@ -106,10 +106,13 @@ def main(path):
         ax.set_xlabel("Landscape age (years)", fontsize=16)
 
     fig.tight_layout(h_pad=2.0, w_pad=1.5)
-    # Resize after layout so the left edge, height and shared limits stay fixed.
+    # Center across the last two columns, including the gap between them.
     cottonwood = panels["POPFRE"]
     pos = cottonwood.get_position()
-    cottonwood.set_position([pos.x0, pos.y0, COTTONWOOD_WIDTH * pos.width, pos.height])
+    width = COTTONWOOD_WIDTH * pos.width
+    right_edge = axes[2, 2].get_position().x1
+    center = (pos.x0 + right_edge) / 2
+    cottonwood.set_position([center - width / 2, pos.y0, width, pos.height])
 
     fig.savefig(OUTPUT, dpi=DPI, bbox_inches="tight")
     print(f"Saved figure to {Path(OUTPUT).resolve()}")
